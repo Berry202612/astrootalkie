@@ -1,0 +1,44 @@
+// Neon serverless Postgres. DATABASE_URL = pooled connection, DIRECT_URL = direct (for migrations).
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum InviteStatus {
+  QUEUED
+  REVIEWING
+  INVITED
+  DECLINED
+}
+
+model Seeker {
+  id          String       @id @default(cuid())
+  name        String
+  email       String       @unique
+  phone       String?
+  gender      String?
+  birthDate   DateTime     @db.Date
+  birthTime   String?      // "HH:mm" (local IST), null if unknown
+  timeUnknown Boolean      @default(false)
+  birthPlace  String
+  focusAreas  String[]
+  intention   String?
+
+  // Derived snapshot used to prime the natal chart pipeline
+  sunSign     String?
+  moonSign    String?
+  nakshatra   String?
+
+  status      InviteStatus @default(QUEUED)
+  referral    String?
+  userAgent   String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([status, createdAt])
+}

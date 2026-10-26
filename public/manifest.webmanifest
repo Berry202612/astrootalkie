@@ -1,0 +1,15 @@
+{
+  "name": "astrootalkie — Invite-Only Cosmic Guidance",
+  "short_name": "astrootalkie",
+  "description": "Exclusive AI-powered Vedic astrology and spiritual guidance.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0C",
+  "theme_color": "#0A0A0C",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
