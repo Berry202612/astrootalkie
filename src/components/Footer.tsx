@@ -1,5 +1,5 @@
 import Logo from "./Logo";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Building2, Mail, Phone } from "lucide-react";
 
 const COLS = [
   { h: "Guidance", l: ["Kundli reading", "Love & marriage", "Career", "Wealth", "Muhurta"] },
@@ -19,6 +19,17 @@ export default function Footer() {
           <p className="mt-4 flex items-center gap-2 text-xs text-white/40">
             <ShieldCheck className="h-4 w-4 text-saffron-soft" /> 256-bit encrypted · Data never sold
           </p>
+          <div className="mt-6 space-y-2 text-sm text-white/50">
+            <p className="flex items-center gap-2 font-semibold text-white/70">
+              <Building2 className="h-4 w-4 text-saffron-soft" /> VERISANSE TECH PVT LTD
+            </p>
+            <a href="mailto:techverisanse@gmail.com" className="flex items-center gap-2 transition hover:text-saffron-glow">
+              <Mail className="h-4 w-4 text-saffron-soft" /> techverisanse@gmail.com
+            </a>
+            <a href="tel:+918750346844" className="flex items-center gap-2 transition hover:text-saffron-glow">
+              <Phone className="h-4 w-4 text-saffron-soft" /> +91 87503 46844
+            </a>
+          </div>
         </div>
         {COLS.map((c) => (
           <div key={c.h}>
@@ -36,7 +47,7 @@ export default function Footer() {
         ))}
       </div>
       <div className="container-x mt-14 flex flex-col items-center justify-between gap-3 border-t border-white/5 pt-6 text-xs text-white/35 sm:flex-row">
-        <span>© {new Date().getFullYear()} astrootalkie. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} astrootalkie · VERISANSE TECH PVT LTD. All rights reserved.</span>
         <span>Astrology is for guidance and reflection, not a substitute for professional advice.</span>
       </div>
     </footer>
